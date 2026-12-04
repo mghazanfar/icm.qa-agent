@@ -6,6 +6,7 @@ const LINKS = [
   { href: "/", label: "Overview" },
   { href: "/runs", label: "Runs" },
   { href: "/checks", label: "Checks guide" },
+  { href: "/expected", label: "Expected values" },
 ];
 
 export default function NavLinks() {

@@ -64,8 +64,8 @@ export const CHECKS_INFO: Record<string, CheckInfo> = {
     title: "Consistency",
     short: "Leverage, instruments and minimum deposit agree with sibling LPs.",
     verifies:
-      "Leverage (e.g. 1:500), instruments count and minimum deposit mentioned on this page agree with the other LPs of the same product and regulator. It only compares, and never asserts a \"correct\" value.",
-    pass: ["The figures match those found on the other LPs of the same product + regulator."],
+      "Leverage (e.g. 1:500), instruments count and minimum deposit mentioned on this page agree with the figures typed on the Expected values page for its regulator and product. Figures with no expected value are compared with the other LPs of the same product and regulator instead.",
+    pass: ["The figures match the Expected values page, or (where none is set) the other LPs of the same product + regulator."],
     grey: "It is the only LP for that product + regulator, so there is nothing to compare with.",
   },
   spelling: {

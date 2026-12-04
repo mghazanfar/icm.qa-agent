@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import LinkText from "./LinkText";
 import { Fragment, useMemo, useState } from "react";
 import RunButton from "./RunButton";
 import { Dot, Dots, Legend, Pill, STATUS_LABEL } from "./StatusBits";
@@ -35,7 +36,7 @@ function Details({ row }: { row: Row }) {
               <div>
                 <div className="ck-head"><b>{info?.title ?? CHECK_LABELS[k] ?? k}</b><span className={`ck-status ${c.status}`}>{STATUS_LABEL[c.status] ?? c.status}</span></div>
                 {info && <div className="muted ck-short">{info.short}</div>}
-                {detail && <div className={`ck-detail ${c.status}`}>{detail}</div>}
+                {detail && <div className={`ck-detail ${c.status}`}><LinkText text={detail} /></div>}
               </div>
             </li>
           );
@@ -51,8 +52,8 @@ function Details({ row }: { row: Row }) {
       {row.country && <div className="muted" style={{ fontSize: 12.5, margin: "0 0 6px" }}>Tested from: {row.country}</div>}
       {row.tested_url && (
         <div className="muted" style={{ fontSize: 12.5, overflowWrap: "anywhere", margin: "0 0 8px" }}>
-          Opened: {row.tested_url}
-          {row.final_url && row.final_url.split("#")[0] !== row.tested_url.split("#")[0] && <><br />Landed on: {row.final_url}</>}
+          Opened: <LinkText text={row.tested_url} />
+          {row.final_url && row.final_url.split("#")[0] !== row.tested_url.split("#")[0] && <><br />Landed on: <LinkText text={row.final_url} /></>}
         </div>
       )}
       <div className="details-foot"><Link href={`/url?u=${encodeURIComponent(row.url)}`}>History for this LP</Link> · <Link href="/checks">What the checks mean</Link></div>
@@ -126,7 +127,7 @@ export default function UrlTable({ rows, title = "All URLs" }: { rows: Row[]; ti
                     <td>{r.language}</td>
                     <td><Pill status={r.status}>{r.status}</Pill>{r.status === "pass" && hasWarn(r) && <span className="notes-tag" title="Passed with notes">notes</span>}</td>
                     <td><Dots checks={r.checks} /></td>
-                    <td className="detail hide-sm">{issues.map(([k, c]) => <div key={k}><b>{CHECK_LABELS[k] ?? k}{c.status === "warn" ? " (notes)" : ""}:</b> {c.detail}</div>)}</td>
+                    <td className="detail hide-sm">{issues.map(([k, c]) => <div key={k}><b>{CHECK_LABELS[k] ?? k}{c.status === "warn" ? " (notes)" : ""}:</b> <LinkText text={c.detail} /></div>)}</td>
                   </tr>
                   {isOpen && <tr className="detailrow"><td colSpan={8}><Details row={r} /></td></tr>}
                 </Fragment>

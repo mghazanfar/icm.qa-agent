@@ -178,3 +178,22 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 
 .live-count { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 8px 0 2px; font-size: 13px; }
 .live-count .lc-pass { color: var(--green-text); font-weight: 600; } .live-count .lc-fail { color: #C62828; font-weight: 600; }
+
+/* clickable web addresses (LinkText): a chip that opens a small Open / Copy menu */
+.urlchip-wrap { position: relative; display: inline; }
+.urlchip { all: unset; display: inline; cursor: pointer; color: var(--green-text); text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 2px; overflow-wrap: anywhere; border-radius: 3px; }
+.urlchip:hover { background: rgba(10, 143, 30, .10); text-decoration-style: solid; }
+.urlchip:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; }
+.urlmenu { position: absolute; left: 0; top: 100%; z-index: 30; display: flex; flex-direction: column; min-width: 150px; margin-top: 4px; padding: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgba(0, 26, 2, .22); }
+.urlmenu button { all: unset; box-sizing: border-box; cursor: pointer; padding: 7px 10px; border-radius: 7px; font-size: 13px; color: var(--ink); white-space: nowrap; }
+.urlmenu button:hover, .urlmenu button:focus-visible { background: #e3f7e3; }
+
+/* Expected values page */
+.expected { overflow: hidden; }
+.expected-wrap { overflow-x: auto; }
+.expected-table { width: 100%; border-collapse: collapse; min-width: 760px; }
+.expected-table th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding: 6px 8px; }
+.expected-table td { padding: 5px 8px; border-top: 1px solid var(--line); vertical-align: middle; }
+.expected-table input, .expected-table select { width: 100%; box-sizing: border-box; }
+.expected-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 14px; }
+.rowbtn { padding: 3px 8px; margin-left: 4px; } .rowbtn.del { color: var(--fail-text); }

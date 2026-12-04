@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { FailsByCheck, LcpTrend, PassFailBars, TrendChart } from "./Charts";
+import LinkText from "./LinkText";
 import { Pill } from "./StatusBits";
 import { CHECK_LABELS, type Row } from "@/lib/types";
 
@@ -60,7 +61,7 @@ export default function ChartsPanel({ rows, trend, lcpTrend, fails, byEntity, by
                       <td>{r.entity}</td><td>{r.language}</td>
                       <td><Pill status={r.status}>{r.status === "pass" ? "passed" : "failed"}</Pill></td>
                       <td className="detail">
-                        {sel.check ? r.checks[sel.check]?.detail : issues.length ? issues.map(([k, c]) => <div key={k}><b>{CHECK_LABELS[k] ?? k}:</b> {c.detail}</div>) : <span className="muted">All checks passed</span>}
+                        {sel.check ? <LinkText text={r.checks[sel.check]?.detail} /> : issues.length ? issues.map(([k, c]) => <div key={k}><b>{CHECK_LABELS[k] ?? k}:</b> <LinkText text={c.detail} /></div>) : <span className="muted">All checks passed</span>}
                       </td>
                     </tr>
                   );
